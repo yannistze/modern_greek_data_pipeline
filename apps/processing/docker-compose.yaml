@@ -1,0 +1,14 @@
+# =============================================================================
+# Data Processing Application Stack
+# =============================================================================
+# Aggregates all services needed for data processing:
+# - Jupyter SciPy Notebook (Polars + spaCy)
+# =============================================================================
+
+include:
+  - ./jupyter/docker-compose.yaml
+
+networks:
+  mdrn_gr_network_processing_app:
+    name: ${MDRN_GR_NETWORK_NAME_PROCESSING_APP}
+    driver: bridge

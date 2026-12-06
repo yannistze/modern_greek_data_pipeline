@@ -1,0 +1,548 @@
+# =============================================================================
+# Modern Greek Scraper Configuration
+# =============================================================================
+# This file contains user-configurable settings for the modern_greek_scraper
+
+# Base directory for all storage (logs, data, cache)
+# Uses environment variable SCRAPER_BASE_DIR if set, otherwise defaults to local path
+# In Docker: /app/storage (mounted from host)
+base_dir: ${SCRAPER_BASE_DIR}
+
+# =============================================================================
+# PostgreSQL Database Configuration
+# =============================================================================
+# Uses environment variables if set, otherwise defaults to local development values
+# In Docker: host=mdrn-gr-docs-db, port=5432
+# Local dev: host=localhost, port=60810 (mapped from container)
+database:
+  host: ${MDRN_GR_POSTGRES_HOST}
+  port: ${MDRN_GR_POSTGRES_PORT}
+  db: ${MDRN_GR_POSTGRES_DB}
+  user: ${MDRN_GR_POSTGRES_USER}
+  password: ${MDRN_GR_POSTGRES_PASSWORD}
+  min_connections: 2
+  max_connections: 150
+  db_schema: mdrn_gr_docs_sc
+  db_tables:
+    docs: documents
+    pagination: pagination_checkpoint
+    url_cache: downloaded_file_urls
+  # Connection pool tuning
+  command_timeout_secs: 60
+  statement_timeout_ms: 30000
+  connection_max_age_secs: 3600
+
+# =============================================================================
+# Pagination Configuration
+# =============================================================================
+pagination:
+  page_size: 50
+
+# =============================================================================
+# URL Cache Configuration (Download Deduplication)
+# =============================================================================
+# TTL (Time To Live) for URL cache in days
+# - null: URLs never expire - once downloaded, never re-downloaded (default)
+# - number: Re-download files older than specified days (e.g., 30 for monthly refresh)
+url_cache_ttl_days: null
+
+# =============================================================================
+# User Agents (PC only - rotated randomly per request)
+# =============================================================================
+user_agents:
+  # Chrome - Windows
+- Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+  Chrome/120.0.0.0 Safari/537.36
+- Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+  Chrome/121.0.0.0 Safari/537.36
+- Mozilla/5.0 (Windows NT 11.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+  Chrome/122.0.0.0 Safari/537.36
+- Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+  Chrome/119.0.0.0 Safari/537.36
+
+  # Chrome - macOS
+- Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like
+  Gecko) Chrome/120.0.0.0 Safari/537.36
+- Mozilla/5.0 (Macintosh; Intel Mac OS X 13_5_1) AppleWebKit/537.36 (KHTML, like Gecko)
+  Chrome/121.0.0.0 Safari/537.36
+- Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko)
+  Chrome/122.0.0.0 Safari/537.36
+- Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like
+  Gecko) Chrome/119.0.0.0 Safari/537.36
+
+  # Chrome - Linux
+- Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0
+  Safari/537.36
+- Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0
+  Safari/537.36
+- Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0
+  Safari/537.36
+- Mozilla/5.0 (X11; Fedora; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0
+  Safari/537.36
+
+  # Firefox - Windows
+- Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0
+- Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:122.0) Gecko/20100101 Firefox/122.0
+- Mozilla/5.0 (Windows NT 11.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0
+- Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) Gecko/20100101 Firefox/120.0
+
+  # Firefox - macOS
+- Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:121.0) Gecko/20100101 Firefox/121.0
+- Mozilla/5.0 (Macintosh; Intel Mac OS X 13.5; rv:122.0) Gecko/20100101 Firefox/122.0
+- Mozilla/5.0 (Macintosh; Intel Mac OS X 14.0; rv:123.0) Gecko/20100101 Firefox/123.0
+
+  # Firefox - Linux
+- Mozilla/5.0 (X11; Linux x86_64; rv:121.0) Gecko/20100101 Firefox/121.0
+- Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:122.0) Gecko/20100101 Firefox/122.0
+- Mozilla/5.0 (X11; Fedora; Linux x86_64; rv:121.0) Gecko/20100101 Firefox/121.0
+
+# =============================================================================
+# Scrapy Settings
+# =============================================================================
+# See: https://docs.scrapy.org/en/latest/topics/settings.html
+scrapy:
+  bot_name: modern_greek_scraper
+
+  # Telnet console for debugging
+  telnet_console_enabled: false
+
+  # Reactor threadpool size (for blocking operations in async reactor)
+  reactor_threadpool_maxsize: 32
+
+  # Maximum number of concurrent items processed in parallel through item pipelines
+  # Routed through PgBouncer (transaction mode): client pool of 150 per spider instance does not map 1:1 to server connections
+  concurrent_items: 150
+
+  # ---------------------------------------------------------------------------
+  # Downloader Settings
+  # ---------------------------------------------------------------------------
+  downloader:
+    robotstxt_obey: false
+    # Maximum number of concurrent requests
+    concurrent_requests: 8
+    # Delay between requests to the same website - 0 means AutoThrottle owns the delay
+    download_delay_secs: 0
+    # Timeout for downloading a page
+    download_timeout_secs: 2700 # 45 minutes
+    # Maximum concurrent requests per domain
+    concurrent_requests_per_domain: 8
+    # Maximum concurrent requests per IP
+    concurrent_requests_per_ip: 0
+    cookies_enabled: true
+    # Warn threshold for large responses (0 = disabled; corpora files routinely exceed the 32 MB default)
+    download_warnsize: 0
+    # Hard cap on response size (0 = disabled)
+    download_maxsize: 0
+    # Process responses even if the server closes the connection early
+    download_fail_on_dataloss: false
+
+  # ---------------------------------------------------------------------------
+  # HTTP Cache Configuration
+  # See: https://docs.scrapy.org/en/latest/topics/downloader-middleware.html#httpcache-middleware-settings
+  # ---------------------------------------------------------------------------
+  http_cache:
+    enabled: false
+    # Cache expiration time (0 = never expire)
+    expiration_secs: 300
+    # Directory to store cached responses (relative to base_dir)
+    cache_dir: httpcache
+
+  # ---------------------------------------------------------------------------
+  # Retry Configuration
+  # See: https://docs.scrapy.org/en/latest/topics/downloader-middleware.html#retry-middleware
+  # ---------------------------------------------------------------------------
+  retry:
+    # Enable retry middleware
+    enabled: true
+    # Maximum number of times to retry
+    retry_times: 10
+    # Priority adjustment for retried requests
+    retry_priority_adjust: -1
+    # Exponential backoff configuration for retries
+    backoff:
+      # Base delay (delay = base_delay * (jitter ^ attempt))
+      base_delay_secs: 5
+      # Maximum delay (caps the exponential growth)
+      max_delay_secs: 60
+      # Jitter multiplier for exponential growth
+      jitter: 1.2
+
+  # ---------------------------------------------------------------------------
+  # Logging Configuration
+  # ---------------------------------------------------------------------------
+  logging:
+    log_level: INFO
+    # Log file path (relative to base_dir/logs/)
+    log_file: scraping.log
+    # Log to stdout (if false and log_file must be set)
+    log_stdout: false
+
+  # ---------------------------------------------------------------------------
+  # Output Configuration
+  # ---------------------------------------------------------------------------
+  # Output directory for scraped data
+  output_dir: data
+
+# =============================================================================
+# Storage Configuration
+# =============================================================================
+storage:
+  # Rotate to a new part file after this many uncompressed bytes (default: 2 GiB)
+  rotate_threshold_bytes: 2147483648
+  # zstandard compression level: 1 (fastest) – 22 (best ratio)
+  zstd_compression_level: 3
+
+# =============================================================================
+# Playwright Configuration
+# =============================================================================
+playwright:
+  # Browser type: chromium, firefox, or webkit
+  browser_type: firefox
+  # Run browser in headless mode (no GUI)
+  headless: true
+  # Maximum number of browser contexts
+  max_contexts: 1
+  # Maximum pages per browser context
+  max_pages_per_context: 8
+  # Default navigation timeout in milliseconds
+  default_navigation_timeout_ms: 2700000 # 45 minutes
+  # Restart browser if disconnected
+  restart_disconnected_browser: true
+  # Restart browser every N responses to reap zombie processes (Firefox content process leak)
+  browser_recycle_requests: 50
+
+# =============================================================================
+# Spider custom_settings
+# =============================================================================
+spider_custom_settings:
+  # ---------------------------------------------------------------------------
+  # Base custom_settings (Anchors)
+  # ---------------------------------------------------------------------------
+  _proxy_defaults: &proxy_defaults
+    enabled: true
+    # Proxy configuration (3-layer: Privoxy -> HAProxy -> Tor)
+    # Privoxy provides privacy filtering and ad blocking
+    # HAProxy load balances across 2 Tor instances
+    # Uses environment variable PROXY_URL if set, otherwise defaults to local proxy
+    # In Docker: http://mdrn-gr-privoxy:8118
+    # Local dev: http://localhost:60860
+    url: ${PROXY_URL}
+
+  # ---------------------------------------------------------------------------
+  # AutoThrottle Configuration
+  # See: https://docs.scrapy.org/en/latest/topics/autothrottle.html
+  # ---------------------------------------------------------------------------
+  _autothrottle_defaults: &autothrottle_defaults
+    enabled: true
+    # Initial download delay
+    start_delay_secs: 0.0
+    # Maximum download delay
+    max_delay_secs: 10.0
+    # Target concurrency level (average number of requests being processed in parallel)
+    target_concurrency: 8.0
+    debug: true
+
+  _base_api_custom_settings: &base_api_custom_settings
+    proxy: *proxy_defaults
+    autothrottle: *autothrottle_defaults
+
+  _base_playwright_custom_settings: &base_playwright_custom_settings
+    <<: *base_api_custom_settings
+
+  # ---------------------------------------------------------------------------
+  # Base settings anchors (grouped by source family)
+  # ---------------------------------------------------------------------------
+
+  _base_wikimedia_custom_settings: &base_wikimedia_custom_settings
+    <<: *base_api_custom_settings
+    document_fields:
+    - field: content
+      field_type: single
+    - field: extlinks_pdf
+      field_type: list
+      file_type: pdf
+    - field: extlinks_docx
+      field_type: list
+      file_type: docx
+    - field: extlinks_txt
+      field_type: list
+      file_type: txt
+
+  _base_community_oscar_custom_settings: &base_community_oscar_custom_settings
+    <<: *base_api_custom_settings
+    autothrottle:
+      <<: *autothrottle_defaults
+      enabled: false
+    allowed_domains:
+    - huggingface.co
+    start_urls:
+    - https://huggingface.co/datasets/oscar-corpus/community-oscar
+    document_fields:
+    - field: content
+      field_type: single
+
+  _base_gov_et_custom_settings: &base_gov_et_custom_settings
+    <<: *base_api_custom_settings
+    allowed_domains:
+    - data.gov.gr
+    document_fields:
+    - field: description
+      field_type: single
+
+  _base_europarl_custom_settings: &base_europarl_custom_settings
+    <<: *base_playwright_custom_settings
+    allowed_domains:
+    - data.europarl.europa.eu
+
+  _base_europarl_document_fields: &base_europarl_document_fields
+    document_fields:
+    - field: file_url_docx
+      field_type: single
+      file_type: docx
+    - field: file_url_pdf
+      field_type: single
+      file_type: pdf
+
+  # ---------------------------------------------------------------------------
+  # Spider-specific custom_settings
+  # ---------------------------------------------------------------------------
+
+  # --- Wikimedia ---------------------------------------------------------------
+
+  el_wikibooks: # https://el.wikibooks.org/w/api.php
+    <<: *base_wikimedia_custom_settings
+    allowed_domains:
+    - el.wikibooks.org
+    base_url: https://el.wikibooks.org/w/api.php
+
+  el_wikinews: # https://el.wikinews.org/w/api.php
+    <<: *base_wikimedia_custom_settings
+    allowed_domains:
+    - el.wikinews.org
+    base_url: https://el.wikinews.org/w/api.php
+
+  el_wikiquote: # https://el.wikiquote.org/w/api.php
+    <<: *base_wikimedia_custom_settings
+    allowed_domains:
+    - el.wikiquote.org
+    base_url: https://el.wikiquote.org/w/api.php
+
+  el_wikisource: # https://el.wikisource.org/w/api.php
+    <<: *base_wikimedia_custom_settings
+    allowed_domains:
+    - el.wikisource.org
+    base_url: https://el.wikisource.org/w/api.php
+
+  el_wikiversity: # https://el.wikiversity.org/w/api.php
+    <<: *base_wikimedia_custom_settings
+    allowed_domains:
+    - el.wikiversity.org
+    base_url: https://el.wikiversity.org/w/api.php
+
+  el_wikivoyage: # https://el.wikivoyage.org/w/api.php
+    <<: *base_wikimedia_custom_settings
+    allowed_domains:
+    - el.wikivoyage.org
+    base_url: https://el.wikivoyage.org/w/api.php
+
+  el_wikipedia: # https://el.wikipedia.org/w/api.php
+    <<: *base_wikimedia_custom_settings
+    allowed_domains:
+    - el.wikipedia.org
+    base_url: https://el.wikipedia.org/w/api.php
+
+  # --- Greek Government (data.gov.gr) ------------------------------------------
+
+  gov_et_decrees: # https://data.gov.gr/api/v1/query/gov-et-decrees
+    <<: *base_gov_et_custom_settings
+    start_urls:
+    - https://data.gov.gr/api/v1/query/gov-et-decrees
+
+  gov_et_laws: # https://data.gov.gr/api/v1/query/gov-et-laws
+    <<: *base_gov_et_custom_settings
+    start_urls:
+    - https://data.gov.gr/api/v1/query/gov-et-laws
+
+  # --- Hellenic Parliament ------------------------------------------------------
+
+  hellenic_parliament_laws:   # https://www.hellenicparliament.gr/api.ashx?q=laws
+    <<: *base_playwright_custom_settings
+    # government website doesn't like Tor proxies
+    proxy:
+    allowed_domains:
+    - hellenicparliament.gr
+    base_url: https://www.hellenicparliament.gr/api.ashx
+    params:
+      q: laws
+
+    document_fields:
+    - field: LawPhotocopy
+      field_type: list
+      list_field: File
+      file_type: pdf
+    - field: RecommReport
+      field_type: list
+      list_field: File
+      file_type: pdf
+    - field: CommissionReport
+      field_type: single
+      file_type: pdf
+    - field: ScientificServiceReport
+      field_type: single
+      file_type: pdf
+    - field: VotedLaws
+      field_type: list
+      list_field: File
+      file_type: pdf
+    - field: LawVotedPerArticle
+      field_type: list
+      list_field: File
+      file_type: pdf
+    - field: RelatedSessions.TXTFile
+      field_type: single
+      file_type: docx
+
+  hellenic_parliament_plenary_sessions:   # https://www.hellenicparliament.gr/Praktika/Synedriaseis-Olomeleias
+    <<: *base_playwright_custom_settings
+    # government website doesn't like Tor proxies
+    proxy:
+    allowed_domains:
+    - hellenicparliament.gr
+    base_url: https://www.hellenicparliament.gr/Praktika/Synedriaseis-Olomeleias
+
+    document_fields:
+    - field: docx_url
+      field_type: single
+      file_type: docx
+
+  # --- European Parliament (data.europarl.europa.eu) ---------------------------
+
+  el_europarl_adopted_texts:
+    <<: [*base_europarl_custom_settings, *base_europarl_document_fields]
+    base_url: https://data.europarl.europa.eu/api/v2/adopted-texts
+
+  el_europarl_committee_documents:
+    <<: [*base_europarl_custom_settings, *base_europarl_document_fields]
+    base_url: https://data.europarl.europa.eu/api/v2/committee-documents
+
+  el_europarl_documents:
+    <<: [*base_europarl_custom_settings, *base_europarl_document_fields]
+    base_url: https://data.europarl.europa.eu/api/v2/documents
+
+  el_europarl_plenary_documents:
+    <<: [*base_europarl_custom_settings, *base_europarl_document_fields]
+    base_url: https://data.europarl.europa.eu/api/v2/plenary-documents
+
+  # --- Common Crawl ------------------------------------------------------------
+
+  _base_common_crawl_custom_settings: &base_common_crawl_custom_settings
+    <<: *base_api_custom_settings
+    allowed_domains:
+    - index.commoncrawl.org   # CDX API + collinfo.json
+    - data.commoncrawl.org    # WARC byte-range fetches
+    start_urls:
+    - https://index.commoncrawl.org/collinfo.json
+
+  el_ert_archive: # https://archive.ert.gr
+    <<: *base_common_crawl_custom_settings
+    base_url: https://archive.ert.gr
+
+    document_fields:
+    - field: article.summary
+      field_type: single
+    - field: article.content_description
+      field_type: single
+
+  # --- Corpora / Datasets -------------------------------------------------------
+
+  # --- Community-OSCAR (https://huggingface.co/datasets/oscar-corpus/community-oscar) ---
+
+  el_community_oscar_2014:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2015:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2016:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2017:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2018:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2019:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2020_q1:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2020_q2:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2020_q3:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2020_q4:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2021_q1:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2021_q2:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2021_q3:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2021_q4:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2022_q1:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2022_q2:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2022_q3:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2022_q4:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2023_q1:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2023_q2:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2023_q3:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2023_q4:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2024_q1:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2024_q2:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2024_q3:
+    <<: *base_community_oscar_custom_settings
+
+  el_community_oscar_2024_q4:
+    <<: *base_community_oscar_custom_settings
+
+  el_opus: # https://opus.nlpl.eu/opusapi?corpora=True&version=latest&source=el
+    <<: *base_api_custom_settings
+    allowed_domains:
+    - opus.nlpl.eu
+    - object.pouta.csc.fi
+    base_url: https://opus.nlpl.eu/opusapi
+
+    document_fields:
+    - field: url
+      field_type: single
+      file_type: gz

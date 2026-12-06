@@ -1,0 +1,215 @@
+# Lightweight Airflow configuration with LocalExecutor
+
+x-env-file: &default-env-files
+  - ../../../.env
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "${DOCKER_LOG_MAX_SIZE}"
+    max-file: "${DOCKER_LOG_MAX_FILE}"
+    compress: "true"
+
+x-airflow-common:
+  &airflow-common
+  image: apache/airflow:${AIRFLOW_VERSION}-python3.12
+  env_file: *default-env-files
+  logging: *default-logging
+  environment:
+    &airflow-common-env
+    # Path to custom airflow.cfg
+    AIRFLOW_CONFIG: "/opt/airflow/config/airflow.cfg"
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY}
+    AIRFLOW__API__SECRET_KEY: ${AIRFLOW_API_SECRET_KEY}
+    AIRFLOW__API__SECRET_KEY_SECRET: ${AIRFLOW_API_SECRET_KEY}
+    AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_API_SECRET_KEY}
+    AIRFLOW__API_AUTH__JWT_SECRET_SECRET: ${AIRFLOW_API_SECRET_KEY}
+  user: "${MDRN_GR_APP_UID}:0"
+  networks:
+    - ${MDRN_GR_NETWORK_NAME_SCRAPING_APP}
+
+services:
+  # =============================================================================
+  # PostgreSQL - Airflow Metadata Database
+  # =============================================================================
+  postgres:
+    image: postgres:${POSTGRES_VERSION}
+    container_name: ${MDRN_GR_CONTAINER_AIRFLOW_POSTGRES}
+    env_file: *default-env-files
+    logging: *default-logging
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    ports:
+      - "${AIRFLOW_POSTGRES_PORT}:5432"
+    volumes:
+      - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
+      - ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags
+      - ${MDRN_GR_VOLUME_AIRFLOW_POSTGRES}:/var/lib/postgresql
+    networks:
+      - ${MDRN_GR_NETWORK_NAME_SCRAPING_APP}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 10s
+      retries: 5
+    restart: always
+
+  # =============================================================================
+  # Airflow API Server - UI
+  # =============================================================================
+  airflow-api-server:
+    <<: *airflow-common
+    container_name: ${MDRN_GR_CONTAINER_AIRFLOW_API_SERVER}
+    command: airflow api-server
+    volumes:
+      - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
+      - ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags
+    ports:
+      - "${AIRFLOW_API_SERVER_PORT}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+
+  # =============================================================================
+  # Airflow Scheduler - Executes DAGs
+  # =============================================================================
+  airflow-scheduler:
+    <<: *airflow-common
+    container_name: ${MDRN_GR_CONTAINER_AIRFLOW_SCHEDULER}
+    command: airflow scheduler
+    volumes:
+      - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
+      - ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: [
+        "CMD-SHELL",
+        'airflow jobs check --job-type SchedulerJob --hostname "$${HOSTNAME}"'
+      ]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+    restart: always
+    environment:
+      <<: *airflow-common-env
+      AIRFLOW__API__BASE_URL: "http://airflow-api-server:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+
+  # =============================================================================
+  # Airflow Triggerer - For deferrable operators (optional but recommended)
+  # =============================================================================
+  airflow-triggerer:
+    <<: *airflow-common
+    container_name: ${MDRN_GR_CONTAINER_AIRFLOW_TRIGGERER}
+    command: airflow triggerer
+    volumes:
+      - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
+      - ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags
+    healthcheck:
+      test: [
+        "CMD-SHELL",
+        'airflow jobs check --job-type TriggererJob --hostname "$${HOSTNAME}"'
+      ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: always
+    environment:
+      <<: *airflow-common-env
+      AIRFLOW__API__BASE_URL: "http://airflow-api-server:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+
+  # =============================================================================
+  # Airflow DAG Processor - Parses and processes DAG files (required in Airflow 3.x)
+  # =============================================================================
+  airflow-dag-processor:
+    <<: *airflow-common
+    container_name: ${MDRN_GR_CONTAINER_AIRFLOW_DAG_PROCESSOR}
+    command: airflow dag-processor
+    volumes:
+      - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
+      - ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags
+    healthcheck:
+      test: [
+        "CMD-SHELL",
+        'airflow jobs check --job-type DagProcessorJob --hostname "$${HOSTNAME}"'
+      ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: always
+    environment:
+      <<: *airflow-common-env
+      AIRFLOW__API__BASE_URL: "http://airflow-api-server:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+
+  # =============================================================================
+  # Airflow Init - One-time setup
+  # =============================================================================
+  airflow-init:
+    <<: *airflow-common
+    container_name: ${MDRN_GR_CONTAINER_AIRFLOW_INIT}
+    entrypoint: /bin/bash
+    volumes:
+      - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
+      - ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags
+    command:
+      - -c
+      - |
+        # Create directories and set permissions
+        mkdir -p /opt/airflow/{dags,config,logs}
+        chown -R "${MDRN_GR_APP_UID}:0" /opt/airflow/{dags,config,logs}
+
+        # Initialize database and create admin user (FAB Auth Manager)
+        exec /entrypoint airflow version
+    environment:
+      <<: *airflow-common-env
+      _AIRFLOW_DB_MIGRATE: "true"
+      _AIRFLOW_WWW_USER_CREATE: "true"
+      _AIRFLOW_WWW_USER_USERNAME: ${MDRN_GR_APP_USER}
+      _AIRFLOW_WWW_USER_PASSWORD: ${MDRN_GR_APP_USER_PASSWORD}
+    user: "0:0"
+
+  # =============================================================================
+  # Airflow Pools Init - Creates pools after DB is initialized
+  # Retries automatically until DB migration (from airflow-init) is complete
+  # =============================================================================
+  airflow-pools:
+    <<: *airflow-common
+    container_name: ${MDRN_GR_CONTAINER_AIRFLOW_POOLS}
+    command: >
+      bash -c "
+        airflow pools set scheduled_spider_pool 4 'Limit concurrent scheduled spiders to avoid host OOM' &&
+        airflow pools set manual_spider_pool 1 'Limit concurrent manual long-running spiders'
+      "
+    volumes:
+      - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
+    restart: no
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+
+volumes:
+  mdrn-gr-vol-airflow-postgres:
+    name: ${MDRN_GR_VOLUME_AIRFLOW_POSTGRES}

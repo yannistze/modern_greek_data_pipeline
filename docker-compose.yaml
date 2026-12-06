@@ -1,0 +1,18 @@
+# =============================================================================
+# Modern Greek Data Pipeline - Unified Stack
+# =============================================================================
+# This docker-compose file serves as the unified entry point for the entire
+# Modern Greek Data Pipeline application stack, aggregating all services across
+# both the scraping and processing domains.
+#
+#   - apps/scraping/docker-compose.yaml   - Web scraping infrastructure
+#   - apps/processing/docker-compose.yaml - Data processing infrastructure
+#   - apps/tooling/docker-compose.yaml    - Developer tooling
+#
+# These can be deployed independently and even on different Docker hosts.
+# =============================================================================
+
+include:
+  - ./apps/scraping/docker-compose.yaml
+  - ./apps/processing/docker-compose.yaml
+  - ./apps/tooling/docker-compose.yaml

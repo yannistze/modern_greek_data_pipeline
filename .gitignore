@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+
+# IDE
+.vscode/
+
+# OS
+*.DS_Store
+
+# Logs
+*.log
+
+# Locks
+*.lock
+
+# Process IDs
+*.pid
+
+# Scraper
+build/
+*.egg-info/
+dist/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Models
+models/data/
+models/runtime/
+
+# Local environment (copy .env.example to .env; apps/*/.env are tracked symlinks to it)
+/.env

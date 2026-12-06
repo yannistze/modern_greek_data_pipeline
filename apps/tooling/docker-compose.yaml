@@ -1,0 +1,17 @@
+# =============================================================================
+# Modern Greek Data Pipeline - Tooling Stack
+# =============================================================================
+# Self-hosted developer tools used across the project.
+#
+#   - apps/tooling/excalidraw/docker-compose.yaml  - Excalidraw diagramming tool
+#
+# Run independently:  docker compose -f apps/tooling/docker-compose.yaml up -d
+# =============================================================================
+
+include:
+  - ./excalidraw/docker-compose.yaml
+
+networks:
+  mdrn_gr_network_tooling_app:
+    name: ${MDRN_GR_NETWORK_NAME_TOOLING_APP}
+    driver: bridge

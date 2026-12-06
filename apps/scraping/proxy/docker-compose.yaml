@@ -1,0 +1,137 @@
+x-env-file: &default-env-file
+  - ../../../.env
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "${DOCKER_LOG_MAX_SIZE}"
+    max-file: "${DOCKER_LOG_MAX_FILE}"
+    compress: "true"
+
+x-tor-common: &tor-common
+  image: dockurr/tor:${TOR_VERSION}
+  env_file: *default-env-file
+  expose:
+    - "9050"
+  networks:
+    - ${MDRN_GR_NETWORK_NAME_SCRAPING_APP}
+  restart: always
+  logging: *default-logging
+  healthcheck:
+    test: [
+      "CMD-SHELL",
+      "curl --fail --socks5-hostname localhost:9050 https://check.torproject.org/api/ip 2>/dev/null | grep -q '\"IsTor\":true' || exit 1"
+    ]
+    interval: 60s
+    timeout: 30s
+    retries: 5
+
+services:
+  mdrngrtor-1:
+    <<: *tor-common
+    container_name: ${MDRN_GR_CONTAINER_TOR_1}
+    volumes:
+      - ./torrc.d:/etc/tor:ro
+      - ${MDRN_GR_VOLUME_TOR_1}:/var/lib/tor
+
+  mdrngrtor-2:
+    <<: *tor-common
+    container_name: ${MDRN_GR_CONTAINER_TOR_2}
+    volumes:
+      - ./torrc.d:/etc/tor:ro
+      - ${MDRN_GR_VOLUME_TOR_2}:/var/lib/tor
+
+  mdrngrtor-3:
+    <<: *tor-common
+    container_name: ${MDRN_GR_CONTAINER_TOR_3}
+    volumes:
+      - ./torrc.d:/etc/tor:ro
+      - ${MDRN_GR_VOLUME_TOR_3}:/var/lib/tor
+
+  mdrngrtor-4:
+    <<: *tor-common
+    container_name: ${MDRN_GR_CONTAINER_TOR_4}
+    volumes:
+      - ./torrc.d:/etc/tor:ro
+      - ${MDRN_GR_VOLUME_TOR_4}:/var/lib/tor
+
+  mdrngrhaproxy:
+    image: haproxy:${HAPROXY_VERSION}
+    container_name: ${MDRN_GR_CONTAINER_HAPROXY}
+    env_file: *default-env-file
+    ports:
+      - "${HAPROXY_LB_PORT}:8888"
+      - "${HAPROXY_UI_PORT}:8889"
+    depends_on:
+      mdrngrtor-1:
+        condition: service_healthy
+      mdrngrtor-2:
+        condition: service_healthy
+      mdrngrtor-3:
+        condition: service_healthy
+      mdrngrtor-4:
+        condition: service_healthy
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg
+    healthcheck:
+      test: [
+        "CMD",
+        "haproxy",
+        "-c",
+        "-f",
+        "/usr/local/etc/haproxy/haproxy.cfg"
+      ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - ${MDRN_GR_NETWORK_NAME_SCRAPING_APP}
+    restart: always
+    logging: *default-logging
+
+  mdrngrprivoxy:
+    image: binhex/arch-privoxyvpn:${PRIVOXY_VERSION}
+    container_name: ${MDRN_GR_CONTAINER_PRIVOXY}
+    cap_add:
+      - NET_ADMIN
+    env_file: *default-env-file
+    environment:
+      - VPN_ENABLED=no
+      - ENABLE_PRIVOXY=yes
+      - ENABLE_SOCKS=no
+      - DEBUG=false
+      - UMASK=000
+      - PUID=0
+      - PGID=0
+    ports:
+      - "${PRIVOXY_PORT}:8118"
+    depends_on:
+      mdrngrhaproxy:
+        condition: service_healthy
+    volumes:
+      - ./privoxy.cfg:/etc/privoxy/config
+    tmpfs:
+      - /config
+    healthcheck:
+      test: [
+        "CMD-SHELL",
+        "curl --fail -x http://localhost:8118 https://check.torproject.org/api/ip 2>/dev/null | grep -q '\"IsTor\":true' || exit 1"
+      ]
+      interval: 60s
+      timeout: 30s
+      retries: 5
+    networks:
+      - ${MDRN_GR_NETWORK_NAME_SCRAPING_APP}
+    restart: always
+    logging: *default-logging
+
+volumes:
+  mdrn-gr-vol-tor-1:
+    name: ${MDRN_GR_VOLUME_TOR_1}
+  mdrn-gr-vol-tor-2:
+    name: ${MDRN_GR_VOLUME_TOR_2}
+  mdrn-gr-vol-tor-3:
+    name: ${MDRN_GR_VOLUME_TOR_3}
+  mdrn-gr-vol-tor-4:
+    name: ${MDRN_GR_VOLUME_TOR_4}
+

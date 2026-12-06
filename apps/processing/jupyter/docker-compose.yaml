@@ -1,0 +1,49 @@
+# =============================================================================
+# Jupyter SciPy Notebook
+# =============================================================================
+
+x-jupyter-env-file: &jupyter-env-file
+  - ../../../.env
+
+x-jupyter-logging: &jupyter-logging
+  driver: "json-file"
+  options:
+    max-size: "${DOCKER_LOG_MAX_SIZE}"
+    max-file: "${DOCKER_LOG_MAX_FILE}"
+    compress: "true"
+
+x-jupyter-healthcheck: &jupyter-healthcheck
+  test: ["CMD-SHELL", "curl -fs http://localhost:8888/api || exit 1"]
+  interval: 30s
+  timeout: 10s
+  retries: 5
+  start_period: 30s
+
+services:
+  mdrngr-jupyter:
+    image: quay.io/jupyter/scipy-notebook:latest
+    container_name: ${MDRN_GR_CONTAINER_JUPYTER}
+    env_file: *jupyter-env-file
+    environment:
+      HF_TOKEN: ${MDRN_GR_APP_HF_TOKEN}
+      HF_MODELS_REPO_ID: ${MDRN_GR_APP_HF_MODELS_REPO_ID}
+      HF_CORPUS_REPO_ID: ${MDRN_GR_APP_HF_CORPUS_REPO_ID}
+    command: start-notebook.py --IdentityProvider.token=""
+    ports:
+      - "${JUPYTER_PORT}:8888"
+    volumes:
+      - ./notebooks:/home/jovyan/work
+      - ${SCRAPER_DATA_DIR}/data:/home/jovyan/data
+      - ${SCRAPER_DATA_DIR}/models:/home/jovyan/models
+      - ${SCRAPER_DATA_DIR}/dockerVolumesBackup:/home/jovyan/dockerVolumesBackup
+      - ./before-notebook.d/install-requirements.sh:/usr/local/bin/before-notebook.d/install-requirements.sh:ro
+      - ./requirements.txt:/tmp/requirements.txt:ro
+    networks:
+      - ${MDRN_GR_NETWORK_NAME_PROCESSING_APP}
+    restart: always
+    logging: *jupyter-logging
+    healthcheck: *jupyter-healthcheck
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536

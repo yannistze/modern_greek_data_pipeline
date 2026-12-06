@@ -1,0 +1,12 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Modern Greek Documents DB",
+      "Group": "Servers",
+      "Host": "mdrngrdocsdb",
+      "Port": 5432,
+      "MaintenanceDB": "postgres",
+      "Username": "scraping.user"
+    }
+  }
+}

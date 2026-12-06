@@ -1,0 +1,166 @@
+{
+  "el_wikibooks": {
+    "status": "done",
+    "comments": "processed_size:6.4 MB"
+  },
+  "el_wikinews": {
+    "status": "done",
+    "comments": "processed_size:1.9 MB"
+  },
+  "el_wikiquote": {
+    "status": "done",
+    "comments": "processed_size:2.6 MB"
+  },
+  "el_wikisource": {
+    "status": "done",
+    "comments": "processed_size:30 MB"
+  },
+  "el_wikiversity": {
+    "status": "done",
+    "comments": "processed_size:3.1 MB"
+  },
+  "el_wikivoyage": {
+    "status": "done",
+    "comments": "processed_size:1.6 MB"
+  },
+  "el_wikipedia": {
+    "status": "done",
+    "comments": "processed_size:61 MB"
+  },
+  "gov_et_decrees": {
+    "status": "done",
+    "comments": "processed_size:588 KB"
+  },
+  "gov_et_laws": {
+    "status": "done",
+    "comments": "processed_size:336 KB"
+  },
+  "hellenic_parliament_laws": {
+    "status": "done",
+    "comments": "processed_size:289 MB"
+  },
+  "hellenic_parliament_plenary_sessions": {
+    "status": "done",
+    "comments": "processed_size:468 MB"
+  },
+  "el_europarl_adopted_texts": {
+    "status": "done",
+    "comments": "processed_size:48 MB"
+  },
+  "el_europarl_committee_documents": {
+    "status": "done",
+    "comments": "processed_size:11 MB"
+  },
+  "el_europarl_documents": {
+    "status": "done",
+    "comments": "processed_size:19 MB"
+  },
+  "el_europarl_plenary_documents": {
+    "status": "done",
+    "comments": "processed_size:157 MB"
+  },
+  "el_ert_archive": {
+    "status": "done",
+    "comments": "processed_size:2.4 MB"
+  },
+  "el_community_oscar_2014": {
+    "status": "done",
+    "comments": "processed_size:2.4 GB"
+  },
+  "el_community_oscar_2015": {
+    "status": "done",
+    "comments": "processed_size:1.7 GB"
+  },
+  "el_community_oscar_2016": {
+    "status": "done",
+    "comments": "processed_size:3.2 GB"
+  },
+  "el_community_oscar_2017": {
+    "status": "done",
+    "comments": "processed_size:59 GB"
+  },
+  "el_community_oscar_2018": {
+    "status": "done",
+    "comments": "processed_size:40 GB"
+  },
+  "el_community_oscar_2019": {
+    "status": "done",
+    "comments": "processed_size:14 GB"
+  },
+  "el_community_oscar_2020_q1": {
+    "status": "done",
+    "comments": "processed_size:32 GB"
+  },
+  "el_community_oscar_2020_q2": {
+    "status": "done",
+    "comments": "processed_size:30 GB"
+  },
+  "el_community_oscar_2020_q3": {
+    "status": "done",
+    "comments": "processed_size:30 GB"
+  },
+  "el_community_oscar_2020_q4": {
+    "status": "done",
+    "comments": "processed_size:41 GB"
+  },
+  "el_community_oscar_2021_q1": {
+    "status": "done",
+    "comments": "processed_size:29 GB"
+  },
+  "el_community_oscar_2021_q2": {
+    "status": "done",
+    "comments": "processed_size:42 GB"
+  },
+  "el_community_oscar_2021_q3": {
+    "status": "done",
+    "comments": "processed_size:30 GB"
+  },
+  "el_community_oscar_2021_q4": {
+    "status": "done",
+    "comments": "processed_size:26 GB"
+  },
+  "el_community_oscar_2022_q1": {
+    "status": "done",
+    "comments": "processed_size:15 GB"
+  },
+  "el_community_oscar_2022_q2": {
+    "status": "done",
+    "comments": "processed_size:17 GB"
+  },
+  "el_community_oscar_2022_q3": {
+    "status": "done",
+    "comments": "processed_size:29 GB"
+  },
+  "el_community_oscar_2022_q4": {
+    "status": "done",
+    "comments": "processed_size:33 GB"
+  },
+  "el_community_oscar_2023_q1": {
+    "status": "done",
+    "comments": "processed_size:18 GB"
+  },
+  "el_community_oscar_2023_q2": {
+    "status": "done",
+    "comments": "processed_size:28 GB"
+  },
+  "el_community_oscar_2023_q4": {
+    "status": "done",
+    "comments": "processed_size:16 GB"
+  },
+  "el_community_oscar_2024_q1": {
+    "status": "done",
+    "comments": "processed_size:2 GB"
+  },
+  "el_community_oscar_2024_q2": {
+    "status": "done",
+    "comments": "processed_size:14 GB"
+  },
+  "el_community_oscar_2024_q3": {
+    "status": "done",
+    "comments": "processed_size:37 GB"
+  },
+  "el_opus": {
+    "status": "done",
+    "comments": "processed_size:4.8 GB"
+  }
+}
