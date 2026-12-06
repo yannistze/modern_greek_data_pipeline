@@ -1,0 +1,54 @@
+[project]
+name = "modern-greek-scripts"
+version = "0.1.0"
+description = "Chart and analysis scripts for the Modern Greek data pipeline (corpus, vocabulary and tokenizer reporting)"
+requires-python = ">=3.13"
+dependencies = [
+    # With kaleido 1.5.1, Plotly >= 6.7 fails intermittently on repeated write_image calls in one process, and Plotly 7
+    # on every call (JS error "kaleido_scopes is not defined"). 6.5.2 and 6.6.0 pass ten exports in a row.
+    "plotly>=6.5.2,<6.7",
+    "kaleido>=1.5.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "pyarrow>=26.0.1",
+    "zstandard>=0.25.0",
+    "tokenizers>=0.23.0",
+    "transformers>=5.22.2",
+    "huggingface_hub>=1.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.19.1",
+    "ruff>=0.14.14",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+]
+ignore = [
+    "E501",  # line too long - handled by formatter
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true

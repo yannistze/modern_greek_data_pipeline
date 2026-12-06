@@ -1,0 +1,90 @@
+x-env-file: &default-env-file
+  - ../../../.env
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "${DOCKER_LOG_MAX_SIZE}"
+    max-file: "${DOCKER_LOG_MAX_FILE}"
+    compress: "true"
+
+services:
+  mdrngrdocsdb:
+    image: postgres:${POSTGRES_VERSION}
+    container_name: ${MDRN_GR_CONTAINER_DOCS_DB}
+    env_file: *default-env-file
+    environment:
+      POSTGRES_USER: ${MDRN_GR_APP_USER}
+      POSTGRES_PASSWORD: ${MDRN_GR_APP_USER_PASSWORD}
+      POSTGRES_DB: ${MDRN_GR_POSTGRES_DB}
+      MDRN_GR_POSTGRES_USER: ${MDRN_GR_APP_USER}
+    ports:
+      - "${MDRN_GR_DOCS_DB_POSTGRES_PORT}:5432"
+    command: ["postgres", "-c", "max_connections=200"]
+    volumes:
+      - ${MDRN_GR_VOLUME_POSTGRESQL_DOCS_DB}:/var/lib/postgresql
+      - ./initdb:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "${MDRN_GR_POSTGRES_USER}"]
+      interval: 10s
+      retries: 5
+    networks:
+      - ${MDRN_GR_NETWORK_NAME_SCRAPING_APP}
+    restart: always
+    logging: *default-logging
+
+  mdrngrdocsdbbouncer:
+    image: edoburu/pgbouncer:v${PGBOUNCER_VERSION}-p0
+    container_name: ${MDRN_GR_CONTAINER_DOCS_DB_BOUNCER}
+    env_file: *default-env-file
+    environment:
+      DB_HOST: mdrngrdocsdb
+      DB_PORT: 5432
+      DB_NAME: ${MDRN_GR_POSTGRES_DB}
+      DB_USER: ${MDRN_GR_APP_USER}
+      DB_PASSWORD: ${MDRN_GR_APP_USER_PASSWORD}
+      AUTH_TYPE: scram-sha-256
+    ports:
+      - "${MDRN_GR_DOCS_DB_BOUNCER_PORT}:5432"
+    volumes:
+      - ${MDRN_GR_VOLUME_PGBOUNCER_DOCS_DB}:/etc/pgbouncer
+      - ./pgbouncer/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini:ro
+    depends_on:
+      mdrngrdocsdb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "${MDRN_GR_APP_USER}"]
+      interval: 10s
+      retries: 5
+    networks:
+      - ${MDRN_GR_NETWORK_NAME_SCRAPING_APP}
+    restart: always
+    logging: *default-logging
+
+  mdrngrdocsdbui:
+    image: dpage/pgadmin4:${PGADMIN_VERSION}
+    container_name: ${MDRN_GR_CONTAINER_DOCS_DB_UI}
+    env_file: *default-env-file
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${MDRN_GR_APP_USER_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${MDRN_GR_APP_USER_PASSWORD}
+    ports:
+      - "${MDRN_GR_UI_PGADMIN_PORT}:80"
+    depends_on:
+      mdrngrdocsdb:
+        condition: service_healthy
+    volumes:
+      - ${MDRN_GR_VOLUME_PGADMIN_DOCS_DB_UI}:/var/lib/pgadmin
+      - ./pgadmin/servers.json:/pgadmin4/servers.json
+    networks:
+      - ${MDRN_GR_NETWORK_NAME_SCRAPING_APP}
+    restart: always
+    logging: *default-logging
+
+volumes:
+  mdrn-gr-vol-postgresql-docs-db:
+    name: ${MDRN_GR_VOLUME_POSTGRESQL_DOCS_DB}
+  mdrn-gr-vol-pgbouncer-docs-db:
+    name: ${MDRN_GR_VOLUME_PGBOUNCER_DOCS_DB}
+  mdrn-gr-vol-pgadmin-docs-db-ui:
+    name: ${MDRN_GR_VOLUME_PGADMIN_DOCS_DB_UI}

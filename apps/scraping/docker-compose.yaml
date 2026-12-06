@@ -1,0 +1,20 @@
+# =============================================================================
+# Web Scraping Application Stack
+# =============================================================================
+# Aggregates all services needed for web scraping:
+# - Airflow (orchestration)
+# - PostgreSQL (databases)
+# - Scraper (Scrapy spiders)
+# - Proxy infrastructure (Tor + HAProxy + Privoxy)
+# =============================================================================
+
+include:
+  - ./airflow/docker-compose.yaml
+  - ./postgresql/docker-compose.yaml
+  - ./scraper/docker-compose.yaml
+  - ./proxy/docker-compose.yaml
+
+networks:
+  mdrn_gr_network_scraping_app:
+    name: ${MDRN_GR_NETWORK_NAME_SCRAPING_APP}
+    driver: bridge

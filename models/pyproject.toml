@@ -1,0 +1,49 @@
+[project]
+name = "modern-greek-models"
+version = "0.1.0"
+description = "Model training scripts for Modern Greek NLP (SentencePiece, BERT pretraining)"
+requires-python = ">=3.13"
+dependencies = [
+    "sentencepiece>=0.2.1",
+    "tokenizers>=0.23.0",
+    "datasets>=3.2.0",
+    "zstandard>=0.25.0",
+    "huggingface_hub>=1.21.0",
+    "tqdm>=4.68.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.19.1",
+    "ruff>=0.14.14",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+]
+ignore = [
+    "E501",  # line too long - handled by formatter
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true

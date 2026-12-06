@@ -1,0 +1,907 @@
+{
+  "el_wikibooks": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_wikibooks/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_wikibooks/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikibooks/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/el_wikibooks/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikibooks/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/el_wikibooks/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikibooks/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/el_wikibooks/2026-06-10/plots/"
+      }
+    ]
+  },
+  "el_wikinews": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_wikinews/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_wikinews/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikinews/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/el_wikinews/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikinews/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/el_wikinews/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikinews/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/el_wikinews/2026-06-10/plots/"
+      }
+    ]
+  },
+  "el_wikiquote": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_wikiquote/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_wikiquote/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikiquote/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/el_wikiquote/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikiquote/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/el_wikiquote/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikiquote/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/el_wikiquote/2026-06-10/plots/"
+      }
+    ]
+  },
+  "el_wikisource": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_wikisource/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_wikisource/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikisource/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/el_wikisource/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikisource/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/el_wikisource/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikisource/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/el_wikisource/2026-06-10/plots/"
+      }
+    ]
+  },
+  "el_wikiversity": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_wikiversity/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_wikiversity/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikiversity/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/el_wikiversity/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikiversity/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/el_wikiversity/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikiversity/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/el_wikiversity/2026-06-10/plots/"
+      }
+    ]
+  },
+  "el_wikivoyage": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_wikivoyage/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_wikivoyage/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikivoyage/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/el_wikivoyage/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikivoyage/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/el_wikivoyage/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikivoyage/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/el_wikivoyage/2026-06-10/plots/"
+      }
+    ]
+  },
+  "el_wikipedia": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_wikipedia/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_wikipedia/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikipedia/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/el_wikipedia/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikipedia/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/el_wikipedia/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_wikipedia/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/el_wikipedia/2026-06-10/plots/"
+      }
+    ]
+  },
+  "gov_et_decrees": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/gov_et_decrees/processed/**/*.jsonl.zst",
+        "hf_path": "data/gov_et_decrees/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/gov_et_decrees/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/gov_et_decrees/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/gov_et_decrees/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/gov_et_decrees/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/gov_et_decrees/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/gov_et_decrees/2026-06-10/plots/"
+      }
+    ]
+  },
+  "gov_et_laws": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/gov_et_laws/processed/**/*.jsonl.zst",
+        "hf_path": "data/gov_et_laws/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/gov_et_laws/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/gov_et_laws/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/gov_et_laws/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/gov_et_laws/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/gov_et_laws/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/gov_et_laws/2026-06-10/plots/"
+      }
+    ]
+  },
+  "hellenic_parliament_laws": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/hellenic_parliament_laws/processed/**/*.jsonl.zst",
+        "hf_path": "data/hellenic_parliament_laws/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/hellenic_parliament_laws/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/hellenic_parliament_laws/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/hellenic_parliament_laws/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/hellenic_parliament_laws/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/hellenic_parliament_laws/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/hellenic_parliament_laws/2026-06-10/plots/"
+      }
+    ]
+  },
+  "hellenic_parliament_plenary_sessions": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/hellenic_parliament_plenary_sessions/processed/**/*.jsonl.zst",
+        "hf_path": "data/hellenic_parliament_plenary_sessions/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/hellenic_parliament_plenary_sessions/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/hellenic_parliament_plenary_sessions/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/hellenic_parliament_plenary_sessions/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/hellenic_parliament_plenary_sessions/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/hellenic_parliament_plenary_sessions/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/hellenic_parliament_plenary_sessions/2026-06-10/plots/"
+      }
+    ]
+  },
+  "el_europarl_adopted_texts": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_europarl_adopted_texts/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_europarl_adopted_texts/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_europarl_adopted_texts/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/el_europarl_adopted_texts/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_europarl_adopted_texts/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/el_europarl_adopted_texts/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_europarl_adopted_texts/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/el_europarl_adopted_texts/2026-06-10/plots/"
+      }
+    ]
+  },
+  "el_europarl_committee_documents": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_europarl_committee_documents/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_europarl_committee_documents/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_europarl_committee_documents/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/el_europarl_committee_documents/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_europarl_committee_documents/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/el_europarl_committee_documents/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_europarl_committee_documents/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/el_europarl_committee_documents/2026-06-10/plots/"
+      }
+    ]
+  },
+  "el_europarl_documents": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_europarl_documents/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_europarl_documents/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_europarl_documents/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/el_europarl_documents/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_europarl_documents/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/el_europarl_documents/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_europarl_documents/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/el_europarl_documents/2026-06-10/plots/"
+      }
+    ]
+  },
+  "el_europarl_plenary_documents": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_europarl_plenary_documents/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_europarl_plenary_documents/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_europarl_plenary_documents/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/el_europarl_plenary_documents/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_europarl_plenary_documents/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/el_europarl_plenary_documents/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_europarl_plenary_documents/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/el_europarl_plenary_documents/2026-06-10/plots/"
+      }
+    ]
+  },
+  "el_ert_archive": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_ert_archive/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_ert_archive/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_ert_archive/materialized/2026_06_10/normalized/**/*",
+        "hf_path": "data/el_ert_archive/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_ert_archive/materialized/2026_06_10/bert_pretrain/**/*",
+        "hf_path": "data/el_ert_archive/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_ert_archive/materialized/2026_06_10/plots/**/*.png",
+        "hf_path": "data/el_ert_archive/2026-06-10/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2014": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2014/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2014/2026-06-10/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2014/materialized/2026_06_11/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2014/2026-06-10/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2014/materialized/2026_06_11/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2014/2026-06-10/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2014/materialized/2026_06_11/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2014/2026-06-10/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2015": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2015/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2015/2026-06-11/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2015/materialized/2026_06_11/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2015/2026-06-11/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2015/materialized/2026_06_11/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2015/2026-06-11/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2015/materialized/2026_06_11/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2015/2026-06-11/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2016": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2016/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2016/2026-06-11/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2016/materialized/2026_06_11/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2016/2026-06-11/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2016/materialized/2026_06_11/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2016/2026-06-11/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2016/materialized/2026_06_11/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2016/2026-06-11/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2017": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2017/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2017/2026-06-12/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2017/materialized/2026_06_11/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2017/2026-06-12/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2017/materialized/2026_06_11/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2017/2026-06-12/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2017/materialized/2026_06_11/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2017/2026-06-12/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2018": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2018/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2018/2026-06-13/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2018/materialized/2026_06_12/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2018/2026-06-13/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2018/materialized/2026_06_12/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2018/2026-06-13/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2018/materialized/2026_06_12/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2018/2026-06-13/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2019": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2019/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2019/2026-06-13/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2019/materialized/2026_06_13/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2019/2026-06-13/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2019/materialized/2026_06_13/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2019/2026-06-13/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2019/materialized/2026_06_13/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2019/2026-06-13/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2020_q1": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q1/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2020_q1/2026-06-13/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q1/materialized/2026_06_13/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2020_q1/2026-06-13/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q1/materialized/2026_06_13/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2020_q1/2026-06-13/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q1/materialized/2026_06_13/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2020_q1/2026-06-13/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2020_q2": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q2/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2020_q2/2026-06-14/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q2/materialized/2026_06_13/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2020_q2/2026-06-14/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q2/materialized/2026_06_13/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2020_q2/2026-06-14/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q2/materialized/2026_06_13/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2020_q2/2026-06-14/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2020_q3": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q3/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2020_q3/2026-06-15/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q3/materialized/2026_06_14/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2020_q3/2026-06-15/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q3/materialized/2026_06_14/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2020_q3/2026-06-15/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q3/materialized/2026_06_14/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2020_q3/2026-06-15/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2020_q4": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q4/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2020_q4/2026-06-15/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q4/materialized/2026_06_15/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2020_q4/2026-06-15/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q4/materialized/2026_06_15/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2020_q4/2026-06-15/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2020_q4/materialized/2026_06_15/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2020_q4/2026-06-15/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2021_q1": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q1/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2021_q1/2026-06-16/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q1/materialized/2026_06_16/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2021_q1/2026-06-16/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q1/materialized/2026_06_16/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2021_q1/2026-06-16/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q1/materialized/2026_06_16/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2021_q1/2026-06-16/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2021_q2": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q2/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2021_q2/2026-06-18/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q2/materialized/2026_06_17/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2021_q2/2026-06-18/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q2/materialized/2026_06_17/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2021_q2/2026-06-18/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q2/materialized/2026_06_17/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2021_q2/2026-06-18/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2021_q3": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q3/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2021_q3/2026-06-18/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q3/materialized/2026_06_18/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2021_q3/2026-06-18/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q3/materialized/2026_06_18/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2021_q3/2026-06-18/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q3/materialized/2026_06_18/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2021_q3/2026-06-18/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2021_q4": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q4/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2021_q4/2026-06-19/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q4/materialized/2026_06_19/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2021_q4/2026-06-19/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q4/materialized/2026_06_19/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2021_q4/2026-06-19/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2021_q4/materialized/2026_06_19/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2021_q4/2026-06-19/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2022_q1": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q1/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2022_q1/2026-06-19/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q1/materialized/2026_06_19/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2022_q1/2026-06-19/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q1/materialized/2026_06_19/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2022_q1/2026-06-19/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q1/materialized/2026_06_19/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2022_q1/2026-06-19/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2022_q2": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q2/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2022_q2/2026-06-20/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q2/materialized/2026_06_20/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2022_q2/2026-06-20/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q2/materialized/2026_06_20/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2022_q2/2026-06-20/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q2/materialized/2026_06_20/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2022_q2/2026-06-20/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2022_q3": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q3/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2022_q3/2026-06-20/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q3/materialized/2026_06_20/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2022_q3/2026-06-20/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q3/materialized/2026_06_20/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2022_q3/2026-06-20/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q3/materialized/2026_06_20/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2022_q3/2026-06-20/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2022_q4": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q4/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2022_q4/2026-06-21/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q4/materialized/2026_06_20/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2022_q4/2026-06-21/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q4/materialized/2026_06_20/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2022_q4/2026-06-21/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2022_q4/materialized/2026_06_20/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2022_q4/2026-06-21/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2023_q1": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2023_q1/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2023_q1/2026-06-21/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2023_q1/materialized/2026_06_21/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2023_q1/2026-06-21/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2023_q1/materialized/2026_06_21/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2023_q1/2026-06-21/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2023_q1/materialized/2026_06_21/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2023_q1/2026-06-21/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2023_q2": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2023_q2/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2023_q2/2026-06-21/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2023_q2/materialized/2026_06_21/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2023_q2/2026-06-21/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2023_q2/materialized/2026_06_21/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2023_q2/2026-06-21/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2023_q2/materialized/2026_06_21/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2023_q2/2026-06-21/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2023_q4": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2023_q4/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2023_q4/2026-06-22/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2023_q4/materialized/2026_06_21/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2023_q4/2026-06-22/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2023_q4/materialized/2026_06_21/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2023_q4/2026-06-22/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2023_q4/materialized/2026_06_21/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2023_q4/2026-06-22/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2024_q1": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2024_q1/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2024_q1/2026-07-01/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2024_q1/materialized/2026_07_01/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2024_q1/2026-07-01/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2024_q1/materialized/2026_07_01/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2024_q1/2026-07-01/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2024_q1/materialized/2026_07_01/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2024_q1/2026-07-01/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2024_q2": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2024_q2/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2024_q2/2026-06-22/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2024_q2/materialized/2026_06_22/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2024_q2/2026-06-22/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2024_q2/materialized/2026_06_22/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2024_q2/2026-06-22/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2024_q2/materialized/2026_06_22/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2024_q2/2026-06-22/plots/"
+      }
+    ]
+  },
+  "el_community_oscar_2024_q3": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2024_q3/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_community_oscar_2024_q3/2026-06-22/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2024_q3/materialized/2026_06_22/normalized/**/*",
+        "hf_path": "data/el_community_oscar_2024_q3/2026-06-22/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2024_q3/materialized/2026_06_22/bert_pretrain/**/*",
+        "hf_path": "data/el_community_oscar_2024_q3/2026-06-22/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_community_oscar_2024_q3/materialized/2026_06_22/plots/**/*.png",
+        "hf_path": "data/el_community_oscar_2024_q3/2026-06-22/plots/"
+      }
+    ]
+  },
+  "el_opus": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/el_opus/processed/**/*.jsonl.zst",
+        "hf_path": "data/el_opus/2026-07-04/processed/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_opus/materialized/2026_07_03/normalized/**/*",
+        "hf_path": "data/el_opus/2026-07-04/normalized/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_opus/materialized/2026_07_03/bert_pretrain/**/*",
+        "hf_path": "data/el_opus/2026-07-04/bert_pretrain/"
+      },
+      {
+        "glob": "/home/jovyan/data/el_opus/materialized/2026_07_03/plots/**/*.png",
+        "hf_path": "data/el_opus/2026-07-04/plots/"
+      }
+    ]
+  },
+  "el_wiktionary_acronym_dict": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/modern_greek_wiktionary/el_wiktionary_acronym_dict.jsonl",
+        "hf_path": "acronym_dict/"
+      }
+    ]
+  },
+  "bert_vocabulary_corpus": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/data/bert_vocabulary_corpus/**/*.csv",
+        "hf_path": "bert_vocabulary_corpus/"
+      },
+      {
+        "glob": "/home/jovyan/data/bert_vocabulary_corpus/**/*.png",
+        "hf_path": "bert_vocabulary_corpus/"
+      },
+      {
+        "glob": "/home/jovyan/data/bert_vocabulary_corpus/**/*.txt.zst",
+        "hf_path": "bert_vocabulary_corpus/"
+      }
+    ]
+  },
+  "bert_vocabulary_corpus_sampled_data": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/models/data/sampled_corpus_*.txt",
+        "hf_path": "bert_vocabulary_corpus/sampled_data/"
+      }
+    ]
+  },
+  "postgresql_docs_db_backup": {
+    "status": "done",
+    "uploads": [
+      {
+        "glob": "/home/jovyan/dockerVolumesBackup/mdrn-gr-vol-postgresql-docs-db.tar.zst",
+        "hf_path": "postgresql_docs_db/"
+      }
+    ]
+  }
+}

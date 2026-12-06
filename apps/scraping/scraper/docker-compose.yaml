@@ -1,0 +1,33 @@
+# Builds scraper:latest image for use by Airflow DockerOperators
+
+services:
+  # =============================================================================
+  # Scrapy Image Builder
+  # =============================================================================
+  mdrngrscraper:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SCRAPER_PYTHON_VERSION: ${SCRAPER_PYTHON_VERSION}
+    image: ${MDRN_GR_IMAGE_PREFIX}/scraper:latest
+    container_name: ${MDRN_GR_CONTAINER_SCRAPER_BUILDER}
+    restart: "no"
+    env_file:
+      - ../../../.env
+    environment:
+      SCRAPER_BASE_DIR: /storage
+      SCRAPY_SETTINGS_MODULE: modern_greek_scraper.config.settings
+      MDRN_GR_POSTGRES_HOST: ${MDRN_GR_CONTAINER_DOCS_DB_BOUNCER}
+      MDRN_GR_POSTGRES_PORT: 5432
+      MDRN_GR_POSTGRES_DB: ${MDRN_GR_POSTGRES_DB}
+      MDRN_GR_POSTGRES_USER: ${MDRN_GR_APP_USER}
+      MDRN_GR_POSTGRES_PASSWORD: ${MDRN_GR_APP_USER_PASSWORD}
+      PROXY_URL: http://${MDRN_GR_CONTAINER_PRIVOXY}:8118
+      HF_TOKEN: ${MDRN_GR_APP_HF_TOKEN}
+    volumes:
+      - ${SCRAPER_DATA_DIR}:/storage
+    networks:
+      - ${MDRN_GR_NETWORK_NAME_SCRAPING_APP}
+    # Default command for testing: docker-compose run scraper scrapy list
+    command: scrapy list

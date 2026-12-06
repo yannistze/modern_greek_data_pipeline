@@ -1,0 +1,6 @@
+SocksPort 0.0.0.0:9050
+DataDirectory /var/lib/tor
+Log notice stderr
+
+# Rotate circuits every 2 minutes
+MaxCircuitDirtiness 120
